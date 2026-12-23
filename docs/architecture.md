@@ -59,7 +59,6 @@ Or step through individual targets listed in the [Makefile](../Makefile).
 
 | Stage | Make target | Script | Primary output |
 |-------|-------------|--------|----------------|
-| Setup | `init` | — | `space_track.env`, `kaggle.env` |
 | Catalog fetch | `ids` | `ids.py` | `ids/*.json` |
 | Active filter | `active` | `active.py` | `ids/active/*.json` |
 | TLE download | `tle` | `tle.py` | `tles/{norad_id}.json` |
@@ -107,10 +106,10 @@ Scripts that use location import from [`location.py`](../scripts/location.py), w
 
 | File | Source | Used by |
 |------|--------|---------|
-| `space_track.env` | GitHub gist (`make init`) | `tle.py` |
+| `space_track.env` | Your Space-Track account; copy `space_track.env.sample` | `tle.py` |
 | `~/.kaggle/kaggle.json` | Kaggle account settings | `upload.py` (via Kaggle CLI) |
 
-Both files are fetched via `gh gist view` and are not committed to the repository.
+Neither file is committed to the repository.
 
 ### Hardcoded references
 

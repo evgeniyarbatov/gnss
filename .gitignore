@@ -1,7 +1,6 @@
 .DS_Store
 .venv
-kaggle.env
-space_track.env
+*.env
 .ipynb_checkpoints/
 __pycache__/
 .venv/

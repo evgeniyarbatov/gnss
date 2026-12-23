@@ -1,0 +1,36 @@
+# gnss
+
+Matches the satellite IDs an Android phone reports to NORAD catalog IDs, by comparing observed sky positions with orbital predictions. The result is a lookup table published on Kaggle.
+
+Pipeline: satellite catalogs and orbits + phone logs → filter → match → verify → dataset. Stages, files and data sources: [docs/architecture.md](docs/architecture.md). One page per script: [docs/README.md](docs/README.md).
+
+## Commands
+
+```bash
+make setup    # install dependencies
+make test     # unit tests, no network
+make match    # match filtered logs to satellites
+make verify   # score each match over time
+make stats    # coverage of the published dataset
+```
+
+`make help` lists every stage. `make tle` needs `space_track.env`; `make log` needs access to Google Drive.
+
+## Design principles
+
+- **The mapping is reference data.** Other analysis depends on it, so a wrong match is worse than a missing one.
+- **Match, then verify separately.** Verification compares whole sky tracks, not single points.
+- **Raw observations stay outside the repo**, in `DATA_DIR`.
+
+## Cautions
+
+- `make upload`, `make run` and `make all` publish a new Kaggle version. Run them only when asked.
+- `LAT`, `LON` and `TIMEZONE` in the Makefile must match where the logs were recorded, or matches are wrong.
+- Never commit `*.env` files or put a link to stored credentials in the repo.
+
+## Before you finish a change
+
+- Search for functions, files, settings and dependencies the change left unused, and delete them. Don't comment code out.
+- In the same commit, correct whatever the change made wrong in `README.md`, `docs/` and this file. Fix stale lines you come across.
+- If the project's purpose or audience changed, rewrite the opening of `README.md` and this file, and propose a new GitHub description.
+- Run the tests. The `upkeep` workflow also fails on broken doc links, documented `make` targets that don't exist, and unused Python code.
