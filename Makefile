@@ -12,9 +12,6 @@ GNSS_ENV = LAT=$(LAT) LON=$(LON) TIMEZONE=$(TIMEZONE)
 
 CONSTELLATIONS_FILE = constellations.json
 
-SPACE_TRACK_GIST_ID = 6a39486eb8aefc2f8db3c07b300481d6
-KAGGLE_GIST_ID = 464510d59193bab4351f62baa018e3e9
-
 IDS_DIR = ids
 ACTIVE_IDS_DIR = ids/active
 
@@ -30,11 +27,7 @@ KAGGLE_FILE = kaggle/gnss.csv
 
 .DEFAULT_GOAL := help
 
-all: setup init ids active tle log filter match verify upload stats
-
-init:
-	@gh gist view $(SPACE_TRACK_GIST_ID) --raw > space_track.env
-	@gh gist view $(KAGGLE_GIST_ID) --raw > kaggle.env
+all: setup ids active tle log filter match verify upload stats
 
 setup:
 	@uv sync --dev
@@ -86,7 +79,7 @@ stats: setup
 	$(KAGGLE_FILE) \
 	$(TLES_DIR)
 
-.PHONY: init test ids active tle log filter match verify upload stats lock help
+.PHONY: all run setup parquet test ids active tle log filter match verify upload stats lock help
 
 lock:
 	uv lock
@@ -95,7 +88,6 @@ help:
 	@echo "run     - full pipeline"
 	@echo "setup   - uv sync --dev"
 	@echo "test    - run unit tests"
-	@echo "init    - fetch space_track.env / kaggle.env from gh gists"
 	@echo "ids     - resolve constellation ids"
 	@echo "active  - filter to active satellite ids"
 	@echo "tle     - fetch TLEs for active ids"

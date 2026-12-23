@@ -8,7 +8,7 @@ Downloads Orbit Mean Elements Message (OMM) data from [Space-Track.org](https://
 make tle
 ```
 
-Requires `space_track.env` credentials (from `make init`) and populated `ids/active/`.
+Requires `space_track.env` credentials (copy `space_track.env.sample`) and populated `ids/active/`.
 
 ## Usage
 
@@ -75,5 +75,5 @@ If called within an hour of the previous fetch, the script prints a wait message
 
 ## Notes
 
-- Space-Track requires a free account. Credentials are stored in a private GitHub gist and fetched via `make init`.
+- Space-Track requires a free account. Credentials live in `space_track.env`, which git ignores.
 - The once-per-hour limit is a conservative guard against Space-Track rate limits. Re-running `make tle` within the hour reuses cached results.

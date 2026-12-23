@@ -33,8 +33,8 @@ Prerequisites
 # 1. Set up the virtual environment and install dependencies
 make setup
 
-# 2. Initialize project with your credentials
-make init
+# 2. Add your Space-Track login to space_track.env
+cp space_track.env.sample space_track.env
 
 # 3. Download GNSS satellite IDs from CelesTrak
 make ids
