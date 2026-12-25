@@ -33,7 +33,7 @@ flowchart TD
         FILTERED --> match[match.py]
         ACTIVE --> match
         TLES --> match
-        LOC[Makefile LAT/LON/TIMEZONE] --> match
+        LOC[Makefile LAT/LON/TIMEZONE] -->|logs without a Fix| match
         match --> MATCHED["logs/matched.csv"]
         MATCHED --> verify[verify.py]
         FILTERED --> verify
@@ -92,15 +92,15 @@ gnss/
 
 ### Observer location
 
-Sky-position matching depends on where observations were recorded. These values are defined once in the [Makefile](../Makefile) and passed as environment variables to location-aware scripts:
+Sky-position matching depends on where observations were recorded. `match.py` and `verify.py` use the median position of the `Fix` rows in each raw log. For logs without a `Fix`, and for `stats.py`, which reads no logs, the position comes from the [Makefile](../Makefile), passed as environment variables:
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `LAT` | `20.99484734661426` | Observer latitude (Hanoi area) |
-| `LON` | `105.86761269335307` | Observer longitude |
+| `LAT` | `10.78704710227992` | Fallback latitude (Ho Chi Minh City) |
+| `LON` | `106.70711329480078` | Fallback longitude |
 | `TIMEZONE` | `Asia/Ho_Chi_Minh` | Timezone for timestamp conversion |
 
-Scripts that use location import from [`location.py`](../scripts/location.py), which reads these environment variables. Change the Makefile values to match your observation site.
+Scripts that use location import from [`location.py`](../scripts/location.py), which reads these environment variables. If your logs have no `Fix` rows, change the Makefile values to match your observation site.
 
 ### Credentials
 
@@ -145,7 +145,7 @@ The matching logic is shared across `match.py` and `verify.py`:
 | Module | Role |
 |--------|------|
 | [`utils.py`](../scripts/utils.py) | GNSS log parsing, constellation name mapping, API rate limiting, disk cache |
-| [`location.py`](../scripts/location.py) | Observer coordinates from environment variables |
+| [`location.py`](../scripts/location.py) | Observer position per log, with environment variables as the fallback |
 
 ## Output artifacts
 
@@ -180,7 +180,7 @@ Svid,ConstellationType,NoradCatID,ConstellationName
 - **Incremental persistence**: `matched.csv` and `verified.csv` append and deduplicate across runs rather than overwriting.
 - **Rate limiting**: `tle.py` wraps Space-Track fetches with a once-per-hour guard and disk cache to respect API limits.
 - **Constellation scoping**: Matching only considers NORAD IDs from the same constellation as the observation, reducing the search space.
-- **Single observer site**: The pipeline assumes all logs were recorded near the configured `LAT`/`LON`. Logs from other locations require updating the Makefile coordinates or extending the pipeline to use per-log positions.
+- **One position per log**: Each log uses the median of its own `Fix` positions, so logs from different places can be mixed. A log recorded while travelling hundreds of kilometres is still treated as one place.
 
 ## Script documentation
 

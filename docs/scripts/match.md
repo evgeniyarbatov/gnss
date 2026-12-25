@@ -34,7 +34,7 @@ make match
 
 | Environment | Source | Purpose |
 |-------------|--------|---------|
-| `LAT`, `LON`, `TIMEZONE` | Makefile `GNSS_ENV` | Observer position for sky prediction |
+| `LAT`, `LON`, `TIMEZONE` | Makefile `GNSS_ENV` | Observer position for logs without a `Fix`; timestamp conversion |
 
 ## Outputs
 
@@ -55,7 +55,7 @@ For each remaining unique `(Svid, ConstellationName)` across all filtered logs:
 1. **Scope candidates** — load NORAD IDs for the observation's constellation from `active_ids_dir`.
 2. **Predict positions** — for each candidate satellite at the observation timestamp:
    - Build a Skyfield `EarthSatellite` from the OMM file.
-   - Compute topocentric azimuth and elevation from the observer (`LAT`, `LON`).
+   - Compute topocentric azimuth and elevation from the log's position (`Latitude`, `Longitude`), or `LAT`/`LON` if it has none.
    - Keep satellites above the horizon (`altitude > 0°`).
 3. **Find closest match** — build a KD-tree over `(elevation, azimuth)` of visible candidates and query with the observed position.
 4. **Validate** — accept the match only if both azimuth and elevation differ by ≤ 1° from the prediction.
@@ -74,5 +74,5 @@ For each remaining unique `(Svid, ConstellationName)` across all filtered logs:
 
 ## Notes
 
-- Matching assumes all observations were recorded near the configured `LAT`/`LON`. Wrong coordinates will produce incorrect NORAD assignments.
+- Logs without a `Fix` are assumed to be recorded near the configured `LAT`/`LON`. Wrong coordinates will produce incorrect NORAD assignments.
 - Only satellites from the same constellation are considered, using Android's `ConstellationType` mapped to names like `navstar`, `glonass`, etc.

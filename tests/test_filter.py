@@ -39,6 +39,8 @@ class FilterLogTests(unittest.TestCase):
                 "UnixTimeMillis",
                 "AzimuthDegrees",
                 "ElevationDegrees",
+                "Latitude",
+                "Longitude",
             ],
         )
 

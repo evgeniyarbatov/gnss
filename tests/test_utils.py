@@ -1,9 +1,16 @@
+import math
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from scripts.utils import disk_cache, get_name, once_per_hour_persistent, read_gnss_log
+from scripts.utils import (
+    disk_cache,
+    get_name,
+    once_per_hour_persistent,
+    read_fix_position,
+    read_gnss_log,
+)
 
 
 class GetNameTests(unittest.TestCase):
@@ -75,6 +82,36 @@ class ReadGnssLogTests(unittest.TestCase):
 
         self.assertEqual(list(df["Svid"]), [5])
         self.assertEqual(list(df["ConstellationName"]), ["navstar"])
+
+
+class ReadFixPositionTests(unittest.TestCase):
+    def read(self, *rows: str) -> tuple[float, float]:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            log_file = Path(tmpdir) / "gnss_log.txt"
+            log_file.write_text("\n".join(rows) + "\n", encoding="utf-8")
+            return read_fix_position(str(log_file))
+
+    def test_outlier_and_malformed_fixes_do_not_move_the_position(self) -> None:
+        position = self.read(
+            "# Fix,Provider,LatitudeDegrees,LongitudeDegrees,AltitudeMeters",
+            "Fix,NLP,10.0,106.0,0.0",
+            "Fix,GPS,51.5,-0.1,20.0",
+            "Fix,GPS,,,20.0",
+            "Fix,GPS",
+            "Fix,GPS,51.5,-0.1,20.0",
+        )
+
+        self.assertEqual(position, (51.5, -0.1))
+
+    def test_fixes_across_the_antimeridian_are_not_averaged(self) -> None:
+        _, longitude = self.read("Fix,GPS,-17.0,179.9,0.0", "Fix,GPS,-17.0,-179.9,0.0")
+
+        self.assertEqual(abs(longitude), 179.9)
+
+    def test_log_without_fix_has_no_position(self) -> None:
+        latitude, longitude = self.read("Raw,1,2,3")
+
+        self.assertTrue(math.isnan(latitude) and math.isnan(longitude))
 
 
 if __name__ == "__main__":

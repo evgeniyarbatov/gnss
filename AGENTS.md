@@ -25,7 +25,7 @@ make stats    # coverage of the published dataset
 ## Cautions
 
 - `make upload`, `make run` and `make all` publish a new Kaggle version. Run them only when asked.
-- `LAT`, `LON` and `TIMEZONE` in the Makefile must match where the logs were recorded, or matches are wrong.
+- Logs are matched from the position in their own `Fix` rows. For logs without one, `LAT` and `LON` in the Makefile must match where they were recorded, or matches are wrong.
 - Never commit `*.env` files or put a link to stored credentials in the repo.
 
 ## Before you finish a change

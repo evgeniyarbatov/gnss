@@ -1,6 +1,6 @@
 # location.py
 
-Provides observer coordinates for sky-position calculations. Values are read from environment variables set by the Makefile.
+Provides the observer position for sky-position calculations: the position recorded in each log, or the environment variables set by the Makefile when a log has none.
 
 Not invoked directly via Make. Imported by `match.py`, `verify.py`, and `stats.py`.
 
@@ -8,8 +8,8 @@ Not invoked directly via Make. Imported by `match.py`, `verify.py`, and `stats.p
 
 | Variable | Makefile default | Description |
 |----------|-----------------|-------------|
-| `LAT` | `20.99484734661426` | Observer latitude (Hanoi area) |
-| `LON` | `105.86761269335307` | Observer longitude |
+| `LAT` | `10.78704710227992` | Fallback latitude (Ho Chi Minh City) |
+| `LON` | `106.70711329480078` | Fallback longitude |
 | `TIMEZONE` | `Asia/Ho_Chi_Minh` | IANA timezone for timestamp conversion |
 
 ## Exports
@@ -22,13 +22,15 @@ TIMEZONE = os.environ["TIMEZONE"]
 
 All three are evaluated at import time. Missing variables raise `KeyError`.
 
+`get_observer(row)` returns the Skyfield position for an observation: its `Latitude` and `Longitude` when present, otherwise `LAT`/`LON`.
+
 ## Makefile integration
 
 The Makefile defines location once and injects it via `GNSS_ENV`:
 
 ```makefile
-LAT = 20.99484734661426
-LON = 105.86761269335307
+LAT = 10.78704710227992
+LON = 106.70711329480078
 TIMEZONE = Asia/Ho_Chi_Minh
 
 GNSS_ENV = LAT=$(LAT) LON=$(LON) TIMEZONE=$(TIMEZONE)
@@ -45,13 +47,13 @@ Targets that need location prefix their Python invocation:
 When running location-aware scripts manually, export the variables first:
 
 ```sh
-export LAT=20.99484734661426
-export LON=105.86761269335307
+export LAT=10.78704710227992
+export LON=106.70711329480078
 export TIMEZONE=Asia/Ho_Chi_Minh
 python scripts/match.py ids/active/ tles/ logs/filtered/ logs/matched.csv
 ```
 
 ## Notes
 
-- TLE-predicted azimuth and elevation depend entirely on the observer position. Change these values to match where GNSS logs were recorded.
+- TLE-predicted azimuth and elevation depend entirely on the observer position. If your logs have no `Fix` rows, change these values to match where they were recorded.
 - This module is separate from [`utils.py`](utils.md) so that scripts like `tle.py` can import shared utilities without requiring location environment variables.

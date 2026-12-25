@@ -53,6 +53,8 @@ class SampleLogsTests(unittest.TestCase):
                 "ConstellationType": [1, 1, 1, 1],
                 "AzimuthDegrees": [10.0, 11.0, 12.0, 20.0],
                 "ElevationDegrees": [30.0, 31.0, 32.0, 40.0],
+                "Latitude": [10.0] * 4,
+                "Longitude": [106.0] * 4,
             }
         )
 

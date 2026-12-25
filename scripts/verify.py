@@ -7,9 +7,9 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 from fastdtw import fastdtw
-from location import LAT, LON, TIMEZONE
+from location import TIMEZONE, get_observer
 from scipy.spatial.distance import euclidean
-from skyfield.api import EarthSatellite, load, wgs84
+from skyfield.api import EarthSatellite, load
 from utils import read_gnss_log
 
 OBSERVATION_INTERVAL_SECONDS = 80
@@ -39,12 +39,14 @@ def sample_logs(df: pd.DataFrame) -> pd.DataFrame:
             "ConstellationType",
             "AzimuthDegrees",
             "ElevationDegrees",
+            "Latitude",
+            "Longitude",
         ]
     ].apply(filter_by_time)
 
 
 def predict_location(row: "pd.Series[Any]", tles_dir: str) -> tuple[float, float]:
-    observer = wgs84.latlon(LAT, LON)
+    observer = get_observer(row)
 
     current_time = datetime.fromtimestamp(
         row["UnixTimeMillis"] / 1000,

@@ -34,7 +34,7 @@ make verify
 
 | Environment | Source | Purpose |
 |-------------|--------|---------|
-| `LAT`, `LON`, `TIMEZONE` | Makefile `GNSS_ENV` | Observer position |
+| `LAT`, `LON`, `TIMEZONE` | Makefile `GNSS_ENV` | Observer position for logs without a `Fix`; timestamp conversion |
 
 ## Outputs
 
@@ -52,7 +52,7 @@ For duplicate `(Svid, NoradCatID, ConstellationType)` entries, the row with the 
 2. Read raw GNSS logs and sample observations at ≥ 80-second intervals per `(Svid, ConstellationType)`.
 3. Join sampled observations with their matched NORAD ID.
 4. For each NORAD ID group:
-   - Predict azimuth/elevation at each timestamp using the matched satellite's OMM data.
+   - Predict azimuth/elevation at each timestamp using the matched satellite's OMM data and the log's position.
    - Build measured and predicted time series as `(round(azimuth), round(elevation))` tuples.
    - Compute FastDTW distance between the two series.
    - Record `ObservationCount` and `TLEDistance` on the match row.
