@@ -36,7 +36,7 @@ flowchart TD
         LOC[Makefile LAT/LON/TIMEZONE] -->|logs without a Fix| match
         match --> MATCHED["logs/matched.csv"]
         MATCHED --> verify[verify.py]
-        FILTERED --> verify
+        LOGS --> verify
         TLES --> verify
         verify --> VERIFIED["logs/verified.csv"]
         MATCHED --> upload[upload.py]
@@ -162,7 +162,7 @@ Svid,NoradCatID,ConstellationType
 Quality-scored matches from `verify.py`:
 
 ```
-Svid,NoradCatID,ConstellationType,ObservationCount,TLEDistance
+Svid,NoradCatID,ConstellationType,TLEDistance
 ```
 
 `TLEDistance` is a FastDTW score between measured and TLE-predicted azimuth/elevation time series. Lower is better; most verified matches score 0–2.

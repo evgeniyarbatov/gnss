@@ -66,7 +66,7 @@ match: setup filter
 verify: setup match
 	@mkdir -p $(DATA_DIR)
 	@$(GNSS_ENV) uv run python scripts/verify.py \
-	$(FILTERED_LOGS_DIR) \
+	$(LOGS_DIR) \
 	$(TLES_DIR) \
 	$(MATCHES_FILE) \
 	$(VERIFIED_FILE);

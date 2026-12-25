@@ -104,9 +104,6 @@ class ObserverPositionTests(unittest.TestCase):
         self.assertEqual(self.match_log((location.LAT, location.LON), []), [NORAD_ID])
 
     def test_verify_predicts_from_the_log_position(self) -> None:
-        tles_dir = self.root / "verify_tles"
-        tles_dir.mkdir()
-        (tles_dir / f"{NORAD_ID}.json").write_text(json.dumps([self.omm]))
         row = pd.Series(
             {
                 "UnixTimeMillis": OBSERVED_AT.timestamp() * 1000,
@@ -116,7 +113,7 @@ class ObserverPositionTests(unittest.TestCase):
             }
         )
 
-        azimuth, elevation = verify_module.predict_location(row, str(tles_dir))
+        azimuth, elevation = verify_module.predict_location(row, str(self.root / "tles"))
 
         expected_azimuth, expected_elevation = look_angles(self.omm, *LONDON)
         self.assertAlmostEqual(azimuth, expected_azimuth, places=3)
