@@ -21,4 +21,4 @@ Technical documentation for the GNSS Observations pipeline.
 | [stats.py](scripts/stats.md) | `make stats` | Print coverage statistics |
 | [parquet.py](scripts/parquet.md) | `make parquet` | Convert TLE JSON to Parquet |
 | [utils.py](scripts/utils.md) | — | Shared helpers and log parsing |
-| [location.py](scripts/location.md) | — | Observer coordinates from env vars |
+| [location.py](scripts/location.md) | — | Observer position per log, env vars as fallback |

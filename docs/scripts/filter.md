@@ -32,8 +32,10 @@ python scripts/filter.py logs/ logs/filtered/
 One CSV per input log file in `logs/filtered/`:
 
 ```
-Svid,ConstellationType,ConstellationName,UnixTimeMillis,AzimuthDegrees,ElevationDegrees
+Svid,ConstellationType,ConstellationName,UnixTimeMillis,AzimuthDegrees,ElevationDegrees,Latitude,Longitude
 ```
+
+`Latitude` and `Longitude` are the same on every row of a log, and empty if the log has no `Fix` rows.
 
 ## Behavior
 

@@ -81,6 +81,25 @@ def get_name(satellite_type: int) -> str:
     return name_map.get(satellite_type, "unknown")
 
 
+def read_fix_position(log_file: str) -> tuple[float, float]:
+    """Return the median device position of a raw log, or NaNs if it has no usable Fix row."""
+    with open(log_file, encoding="utf-8", errors="replace") as f:
+        # Fix,Provider,LatitudeDegrees,LongitudeDegrees,...
+        rows = [line.strip().split(",")[2:4] for line in f if line.startswith("Fix,")]
+
+    fixes = pd.DataFrame(
+        [row for row in rows if len(row) == 2], columns=["Latitude", "Longitude"], dtype=object
+    )
+    fixes = fixes.apply(pd.to_numeric, errors="coerce").dropna()
+    if fixes.empty:
+        return float("nan"), float("nan")
+
+    # "nearest" picks a reported value: averaging across the antimeridian
+    # (179.9 and -179.9) would land on the wrong side of the Earth.
+    position = fixes.quantile(0.5, interpolation="nearest")
+    return float(position["Latitude"]), float(position["Longitude"])
+
+
 def read_gnss_log(log_file: str) -> pd.DataFrame:
     column_names = [
         "Status",
@@ -121,5 +140,6 @@ def read_gnss_log(log_file: str) -> pd.DataFrame:
     df = df[df["BasebandCn0DbHz"] > SIGNAL_STRENGTH_CUTOFF]
 
     df["ConstellationName"] = df["ConstellationType"].apply(get_name)
+    df["Latitude"], df["Longitude"] = read_fix_position(log_file)
 
     return df

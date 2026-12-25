@@ -6,9 +6,9 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 import pandas as pd
-from location import LAT, LON, TIMEZONE
+from location import TIMEZONE, get_observer
 from scipy.spatial import cKDTree
-from skyfield.api import EarthSatellite, load, wgs84
+from skyfield.api import EarthSatellite, load
 
 OBSERVATION_DEGREES_DELTA = 1
 
@@ -16,7 +16,7 @@ OBSERVATION_DEGREES_DELTA = 1
 def get_satellite_locations(
     row: "pd.Series[Any]", omm_files: list[str], tles_dir: str
 ) -> pd.DataFrame:
-    observer = wgs84.latlon(LAT, LON)
+    observer = get_observer(row)
 
     current_time = datetime.fromtimestamp(
         row["UnixTimeMillis"] / 1000,

@@ -12,7 +12,7 @@ def filter_log(log_file: str) -> pd.DataFrame:
 
     result_df = (
         df.groupby(["Svid", "ConstellationType", "ConstellationName"])[
-            ["UnixTimeMillis", "AzimuthDegrees", "ElevationDegrees"]
+            ["UnixTimeMillis", "AzimuthDegrees", "ElevationDegrees", "Latitude", "Longitude"]
         ]
         .first()
         .reset_index()
@@ -26,6 +26,8 @@ def filter_log(log_file: str) -> pd.DataFrame:
             "UnixTimeMillis",
             "AzimuthDegrees",
             "ElevationDegrees",
+            "Latitude",
+            "Longitude",
         ]
     ]
 

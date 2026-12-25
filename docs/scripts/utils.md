@@ -18,6 +18,7 @@ Parses a raw GNSSLogger `.txt` file into a pandas DataFrame.
 - Rows with missing `UnixTimeMillis` are dropped.
 - Rows with `BasebandCn0DbHz ≤ 25` are discarded (weak signal filter).
 - A `ConstellationName` column is added via `get_name()`.
+- `Latitude` and `Longitude` columns are added via `read_fix_position()`.
 
 **Column schema:**
 
@@ -31,6 +32,10 @@ Parses a raw GNSSLogger `.txt` file into a pandas DataFrame.
 | `ElevationDegrees` | Reported elevation |
 | `BasebandCn0DbHz` | Signal strength |
 | ... | Additional GNSSLogger fields |
+
+### `read_fix_position(log_file)`
+
+Returns the median latitude and longitude of the `Fix` rows in a raw log, or NaNs if it has none. The median keeps a single bad fix from moving the position.
 
 ### `get_name(satellite_type)`
 
