@@ -17,10 +17,16 @@ OBSERVATION_INTERVAL_SECONDS = 80
 
 def filter_by_time(group: pd.DataFrame) -> pd.DataFrame:
     group = group.sort_values("datetime")
-    mask: pd.Series[bool] = (
-        group["datetime"].diff().dt.total_seconds().ge(OBSERVATION_INTERVAL_SECONDS)
-    )
-    return group[mask | mask.isna()]
+    # Measure from the last sample, not the previous row: raw logs have a row
+    # every second, so consecutive rows are never far enough apart.
+    last_sample = group["datetime"].iloc[0]
+    keep = []
+    for current in group["datetime"]:
+        is_sample = (current - last_sample).total_seconds() >= OBSERVATION_INTERVAL_SECONDS
+        if is_sample:
+            last_sample = current
+        keep.append(is_sample)
+    return group[keep]
 
 
 def sample_logs(df: pd.DataFrame) -> pd.DataFrame:
@@ -55,7 +61,7 @@ def predict_location(row: "pd.Series[Any]", tles_dir: str) -> tuple[float, float
 
     omm_file_path = os.path.join(tles_dir, f"{int(row['NoradCatID'])}.json")
     with open(omm_file_path) as omm_file:
-        omm_data = json.load(omm_file)[0]
+        omm_data = json.load(omm_file)
 
     ts = load.timescale()
 

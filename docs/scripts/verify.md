@@ -27,7 +27,7 @@ make verify
 
 | Argument | Default (Makefile) | Description |
 |----------|-------------------|-------------|
-| `logs_dir` | `logs/filtered/` | Log files to verify (Makefile passes filtered dir) |
+| `logs_dir` | `logs/` | Raw GNSSLogger `.txt` files |
 | `tles_dir` | `tles/` | OMM JSON files |
 | `matches_file` | `logs/matched.csv` | Matches to verify |
 | `verified_file` | `logs/verified.csv` | Output scored matches |
@@ -41,7 +41,7 @@ make verify
 Appends to `logs/verified.csv`:
 
 ```
-Svid,NoradCatID,ConstellationType,ObservationCount,TLEDistance
+Svid,NoradCatID,ConstellationType,TLEDistance
 ```
 
 For duplicate `(Svid, NoradCatID, ConstellationType)` entries, the row with the minimum `TLEDistance` is kept.
@@ -49,7 +49,7 @@ For duplicate `(Svid, NoradCatID, ConstellationType)` entries, the row with the 
 ## Algorithm
 
 1. Load all matches from `matches_file`.
-2. Read raw GNSS logs and sample observations at ≥ 80-second intervals per `(Svid, ConstellationType)`.
+2. Read raw GNSS logs and sample observations at ≥ 80-second intervals per `(Svid, ConstellationType)`. The first observation only starts the interval and is not used.
 3. Join sampled observations with their matched NORAD ID.
 4. For each NORAD ID group:
    - Predict azimuth/elevation at each timestamp using the matched satellite's OMM data and the log's position.
@@ -83,4 +83,4 @@ Norad ID: 41860, Distance: 1.0
 ## Notes
 
 - Unlike `match.py`, this script works with temporal data sampled from logs, providing a stronger validation signal than a single snapshot.
-- `read_gnss_log` is designed for raw GNSSLogger `.txt` format. The Makefile currently passes `logs/filtered/`, which contains CSV files written by `filter.py`. For full time-series verification, point the script at raw logs in `logs/` instead.
+- `logs_dir` must hold raw logs. The files `filter.py` writes are CSVs with one row per satellite, so they contain no track to compare.
