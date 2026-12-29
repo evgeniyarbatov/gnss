@@ -55,7 +55,7 @@ def predict_location(row: "pd.Series[Any]", tles_dir: str) -> tuple[float, float
 
     omm_file_path = os.path.join(tles_dir, f"{int(row['NoradCatID'])}.json")
     with open(omm_file_path) as omm_file:
-        omm_data = json.load(omm_file)[0]
+        omm_data = json.load(omm_file)
 
     ts = load.timescale()
 

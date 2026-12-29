@@ -27,7 +27,7 @@ make verify
 
 | Argument | Default (Makefile) | Description |
 |----------|-------------------|-------------|
-| `logs_dir` | `logs/filtered/` | Log files to verify (Makefile passes filtered dir) |
+| `logs_dir` | `raw/` in `DATA_DIR` | Raw GNSSLogger files |
 | `tles_dir` | `tles/` | OMM JSON files |
 | `matches_file` | `logs/matched.csv` | Matches to verify |
 | `verified_file` | `logs/verified.csv` | Output scored matches |
@@ -83,4 +83,4 @@ Norad ID: 41860, Distance: 1.0
 ## Notes
 
 - Unlike `match.py`, this script works with temporal data sampled from logs, providing a stronger validation signal than a single snapshot.
-- `read_gnss_log` is designed for raw GNSSLogger `.txt` format. The Makefile currently passes `logs/filtered/`, which contains CSV files written by `filter.py`. For full time-series verification, point the script at raw logs in `logs/` instead.
+- `read_gnss_log` is designed for raw GNSSLogger `.txt` format. It drops every row of the CSV files written by `filter.py`, so don't point the script at those.
