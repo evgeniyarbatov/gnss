@@ -19,6 +19,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "black",
+    "coverage>=7.10",
     "flake8",
     "mypy>=2.3.0",
     "pandas-stubs>=3.0.3.260530",
@@ -56,3 +57,12 @@ ignore_missing_imports = true
 [[tool.mypy.overrides]]
 module = "fastdtw.*"
 ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["scripts"]
+branch = true
+
+# Raise fail_under as tests are added; never lower it.
+[tool.coverage.report]
+show_missing = true
+fail_under = 62

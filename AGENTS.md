@@ -8,7 +8,7 @@ Pipeline: satellite catalogs and orbits + phone logs → filter → match → ve
 
 ```bash
 make setup    # install dependencies
-make test     # unit tests, no network
+make test     # unit tests, no network; fails if coverage drops
 make match    # match filtered logs to satellites
 make verify   # score each match over time
 make review   # what an upload would add, remove or get wrong

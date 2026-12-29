@@ -33,7 +33,8 @@ setup:
 	@uv sync --dev
 
 test: setup
-	@uv run python -m unittest discover -s tests -p 'test_*.py' -v
+	@uv run coverage run -m unittest discover -s tests -p 'test_*.py' -v
+	@uv run coverage report
 
 ids: setup
 	@uv run python scripts/ids.py $(CONSTELLATIONS_FILE) $(IDS_DIR);
