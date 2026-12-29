@@ -36,7 +36,7 @@ flowchart TD
         LOC[Makefile LAT/LON/TIMEZONE] -->|logs without a Fix| match
         match --> MATCHED["logs/matched.csv"]
         MATCHED --> verify[verify.py]
-        FILTERED --> verify
+        LOGS --> verify
         TLES --> verify
         verify --> VERIFIED["logs/verified.csv"]
         MATCHED --> upload[upload.py]
@@ -66,6 +66,7 @@ Or step through individual targets listed in the [Makefile](../Makefile).
 | Log filtering | `filter` | `filter.py` | `logs/filtered/*.txt` |
 | Svid matching | `match` | `match.py` | `logs/matched.csv` |
 | Match verification | `verify` | `verify.py` | `logs/verified.csv` |
+| Review | `review` | `review.py` | stdout report |
 | Dataset upload | `upload` | `upload.py` | `kaggle/gnss.csv` + Kaggle version |
 | Coverage stats | `stats` | `stats.py` | stdout summary |
 

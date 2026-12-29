@@ -71,6 +71,9 @@ verify: setup match
 	$(MATCHES_FILE) \
 	$(VERIFIED_FILE);
 
+review: setup
+	@uv run python scripts/review.py $(MATCHES_FILE) $(VERIFIED_FILE) $(KAGGLE_FILE);
+
 upload: setup
 	@uv run python scripts/upload.py $(MATCHES_FILE) $(KAGGLE_FILE);
 
@@ -79,7 +82,7 @@ stats: setup
 	$(KAGGLE_FILE) \
 	$(TLES_DIR)
 
-.PHONY: all run setup parquet test ids active tle log filter match verify upload stats lock help
+.PHONY: all run setup parquet test ids active tle log filter match verify review upload stats lock help
 
 lock:
 	uv lock
@@ -95,6 +98,7 @@ help:
 	@echo "filter  - filter logs"
 	@echo "match   - match logs to satellites"
 	@echo "verify  - verify matches"
+	@echo "review  - compare matches with the published dataset"
 	@echo "upload  - upload matches to Kaggle"
 	@echo "stats   - print stats"
 	@echo "lock    - refresh uv.lock"
